@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.ClassesController" 
+      spacing="20" style="-fx-padding: 20; -fx-background-color: #ecf0f1;">
+    <Label text="Class Management" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    
+    <HBox spacing="20">
+        <VBox spacing="15" prefWidth="400" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;">
+            <Label text="Class Information" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            
+            <TextField fx:id="classNameField" promptText="Class Name"/>
+            <TextField fx:id="teacherIdField" promptText="Teacher ID (Optional)"/>
+            <TextField fx:id="capacityField" promptText="Capacity"/>
+            <TextField fx:id="ageGroupField" promptText="Age Group (e.g., 3-4 years)"/>
+            
+            <HBox spacing="10">
+                <Button fx:id="addButton" text="Add Class" onAction="#handleAdd" 
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-pref-width: 120px;"/>
+                <Button fx:id="updateButton" text="Update" onAction="#handleUpdate" 
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 120px;"/>
+                <Button fx:id="deleteButton" text="Delete" onAction="#handleDelete" 
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-pref-width: 120px;"/>
+            </HBox>
+        </VBox>
+        
+        <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;">
+            <Label text="Classes List" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <TableView fx:id="classesTable" onMouseClicked="#handleTableClick" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nameColumn" text="Class Name" prefWidth="200"/>
+                    <TableColumn fx:id="ageGroupColumn" text="Age Group" prefWidth="150"/>
+                    <TableColumn fx:id="capacityColumn" text="Capacity" prefWidth="100"/>
+                    <TableColumn fx:id="enrollmentColumn" text="Enrollment" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
+

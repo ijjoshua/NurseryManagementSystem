@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  nursery-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nursery-management-system
+    image: nursery-management-system:latest
+    environment:
+      - JAVA_OPTS=-Xmx512m
+    volumes:
+      - ./data:/app/data
+    networks:
+      - nursery-network
+    # Note: For GUI applications, you may need to use X11 forwarding
+    # or run without Docker for better GUI support
+
+networks:
+  nursery-network:
+    driver: bridge
+

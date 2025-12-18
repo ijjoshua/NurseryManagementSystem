@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="org.example.controller.ReportsController" 
+      spacing="20" style="-fx-padding: 20; -fx-background-color: #ecf0f1;">
+    <Label text="📄 Report Generation" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    
+    <HBox spacing="20">
+        <!-- Left Panel: Report Options -->
+        <VBox spacing="15" prefWidth="400" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;">
+            <Label text="Generate Reports" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            
+            <Separator/>
+            
+            <!-- Student Report -->
+            <VBox spacing="5">
+                <Label text="Student Report" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label text="Generate a comprehensive list of all students with their details." 
+                       style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                <Button fx:id="generateStudentReportButton" text="Generate Student Report" 
+                        onAction="#handleGenerateStudentReport"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 500; -fx-pref-height: 40px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Teacher Report -->
+            <VBox spacing="5">
+                <Label text="Teacher Report" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label text="Generate a list of all teachers with their contact information." 
+                       style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                <Button fx:id="generateTeacherReportButton" text="Generate Teacher Report" 
+                        onAction="#handleGenerateTeacherReport"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-pref-width: 500; -fx-pref-height: 40px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Attendance Report -->
+            <VBox spacing="5">
+                <Label text="Attendance Report" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label text="Generate attendance records for a specific date range." 
+                       style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Start Date" style="-fx-font-size: 11px;"/>
+                        <DatePicker fx:id="startDatePicker" HBox.hgrow="ALWAYS" style="-fx-pref-height: 48;"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="End Date" style="-fx-font-size: 11px;"/>
+                        <DatePicker fx:id="endDatePicker" HBox.hgrow="ALWAYS" style="-fx-pref-height: 48;"/>
+                    </VBox>
+                </HBox>
+                <Button fx:id="generateAttendanceReportButton" text="Generate Attendance Report" 
+                        onAction="#handleGenerateAttendanceReport"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-pref-width: 500; -fx-pref-height: 40px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Class Report -->
+            <VBox spacing="5">
+                <Label text="Class Report" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label text="Generate a report of all classes with capacity and enrollment." 
+                       style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                <Button fx:id="generateClassReportButton" text="Generate Class Report" 
+                        onAction="#handleGenerateClassReport"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-pref-width: 500; -fx-pref-height: 40px;"/>
+            </VBox>
+        </VBox>
+        
+        <!-- Right Panel: Report Preview -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;">
+            <Label text="Report Preview" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <TextArea fx:id="reportPreviewArea" editable="false" 
+                     style="-fx-font-family: 'Courier New'; -fx-font-size: 12px;"
+                     VBox.vgrow="ALWAYS">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+            </TextArea>
+            <Label text="💡 Tip: Click any 'Generate' button to create a report. You can save it to a file when prompted." 
+                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;"/>
+        </VBox>
+    </HBox>
+</VBox>
+

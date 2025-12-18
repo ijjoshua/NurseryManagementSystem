@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.StudentsController" 
+      spacing="20" style="-fx-padding: 20; -fx-background-color: #ecf0f1;">
+    <Label text="Student Management" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    
+    <HBox spacing="20">
+        <VBox spacing="15" prefWidth="400" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;">
+            <Label text="Student Information" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            
+            <TextField fx:id="firstNameField" promptText="First Name" style="-fx-pref-width: 100%; -fx-pref-height: 48;"/>
+            <TextField fx:id="lastNameField" promptText="Last Name" style="-fx-pref-width: 100%; -fx-pref-height: 48;"/>
+            <VBox spacing="3">
+                <Label text="Date of Birth" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                <DatePicker fx:id="dateOfBirthField" promptText="Select Date of Birth" style="-fx-pref-width: 500; -fx-pref-height: 48;"/>
+                <Label text="Note: Only students between 2 and 5 years old are allowed" 
+                       style="-fx-font-size: 10px; -fx-text-fill: #7f8c8d; -fx-padding: 2 0 0 0;"/>
+            </VBox>
+            <TextField fx:id="parentNameField" promptText="Parent Name" style="-fx-pref-width: 100%; -fx-pref-height: 48;"/>
+            <TextField fx:id="parentContactField" promptText="Parent Contact" style="-fx-pref-width: 100%; -fx-pref-height: 48;"/>
+            <TextField fx:id="addressField" promptText="Address" style="-fx-pref-width: 100%; -fx-pref-height: 48;"/>
+            <VBox spacing="3">
+                <Label text="Class Name" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                <ComboBox fx:id="classNameField" promptText="Select Class" style="-fx-pref-width: 500; -fx-pref-height: 48;"/>
+            </VBox>
+            
+            <HBox spacing="10">
+                <Button fx:id="addButton" text="Add Student" onAction="#handleAdd" 
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-pref-width: 120px;"/>
+                <Button fx:id="updateButton" text="Update" onAction="#handleUpdate" 
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 120px;"/>
+                <Button fx:id="deleteButton" text="Delete" onAction="#handleDelete" 
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-pref-width: 120px;"/>
+            </HBox>
+        </VBox>
+        
+        <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;">
+            <Label text="Students List" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <TableView fx:id="studentsTable" onMouseClicked="#handleTableClick" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="Student ID" prefWidth="120"/>
+                    <TableColumn fx:id="nameColumn" text="Name" prefWidth="200"/>
+                    <TableColumn fx:id="classNameColumn" text="Class" prefWidth="150"/>
+                    <TableColumn fx:id="parentColumn" text="Parent" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
+
